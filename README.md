@@ -9,6 +9,12 @@
 ### Установка
 см. requirements.txt
 
+В терминале запустить
+```bash
+ngrok http 8000    
+```
+
+
 ```bash
 git clone https://github.com/charonbabyPlus/BotConcierge.git
 cd BotConcierge
@@ -23,6 +29,7 @@ pip install google-genai
 pip install pydantic
 pip install pydantic-settings
 pip install httpx
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ### Переменные окружения
