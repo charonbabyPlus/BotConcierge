@@ -6,6 +6,9 @@ from fastapi import FastAPI, Request
 from app.bot.bot import create_bot
 from app.bot.dp import create_dispatcher
 from app.config import settings
+from app.logging_config import setup_logging
+
+setup_logging()
 
 bot = create_bot(settings.bot_token)
 dp = create_dispatcher()

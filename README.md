@@ -7,6 +7,7 @@
 - [Ngrok](https://ngrok.com/)
 
 ### Установка
+см. requirements.txt
 
 ```bash
 git clone https://github.com/charonbabyPlus/BotConcierge.git
@@ -18,6 +19,10 @@ pip install aiogram
 pip install fastapi
 pip install dotenv
 pip install openai
+pip install google-genai
+pip install pydantic
+pip install pydantic-settings
+pip install httpx
 ```
 
 ### Переменные окружения
