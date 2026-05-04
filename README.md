@@ -9,7 +9,7 @@
 ### Установка
 
 ```bash
-git clone <https://github.com/charonbabyPlus/BotConcierge.git>
+git clone https://github.com/charonbabyPlus/BotConcierge.git
 cd BotConcierge
 python -m venv venv
 venv\Scripts\activate #Для Windows

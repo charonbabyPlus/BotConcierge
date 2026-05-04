@@ -1,0 +1,40 @@
+# transcribe_voice (Gemini через OpenRouter)
+import base64
+import os
+
+from openai import AsyncOpenAI
+
+from app.bot.services.prompts import load_prompt
+
+BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_MODEL = "gemini-2.5-flash"
+
+
+def _client() -> AsyncOpenAI:
+    api_key = os.getenv("VOICE_TOKEN")
+    if not api_key:
+        raise RuntimeError("VOICE_TOKEN is not set")
+    return AsyncOpenAI(base_url=BASE_URL, api_key=api_key)
+
+
+async def transcribe_voice(audio_bytes: bytes, mime: str = "audio/ogg") -> str:
+    prompt = load_prompt("voice_transcribe")
+    audio_b64 = base64.b64encode(audio_bytes).decode()
+    audio_format = mime.split("/", 1)[1] if "/" in mime else mime
+
+    completion = await _client().chat.completions.create(
+        model="google/gemini-2.5-pro",
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {
+                        "type": "input_audio",
+                        "input_audio": {"data": audio_b64, "format": audio_format},
+                    },
+                ],
+            }
+        ],
+    )
+    return (completion.choices[0].message.content or "").strip()
